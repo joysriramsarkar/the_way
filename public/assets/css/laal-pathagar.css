@@ -3,7 +3,7 @@
    Constructivist / Revolutionary Print Design System
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700;800&family=Noto+Serif+Bengali:wght@400;600;700;800&family=Oswald:wght@500;600;700&display=swap');
+/* Fonts loaded via <link> in app/layout.tsx */
 
 :root {
   --lp-paper: #f1eada;

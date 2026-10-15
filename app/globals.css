@@ -1,5 +1,9 @@
 /* ── Tailwind CSS v4 ───────────────────────────────────────── */
 @import "tailwindcss";
+@import "../public/assets/css/style.css";
+@import "../public/assets/css/network.css";
+@import "../public/assets/css/article.css";
+@import "../public/assets/css/laal-pathagar.css";
 
 /* ── Project Design Tokens exposed to Tailwind @theme ─────── */
 @theme {
@@ -56,11 +60,6 @@
   }
 }
 
-/* ── Legacy custom CSS (kept for backward compat) ─────────── */
-@import "../public/assets/css/style.css";
-@import "../public/assets/css/network.css";
-@import "../public/assets/css/article.css";
-@import "../public/assets/css/laal-pathagar.css";
 
 /* App Router enhancements */
 html, body {
