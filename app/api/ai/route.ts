@@ -17,6 +17,14 @@ function clientAddress(request: NextRequest): string {
 
 function takeRateLimit(key: string): boolean {
   const now = Date.now();
+
+  // Keep the in-memory map bounded on a long-lived server process.
+  if (rateBuckets.size > 1_000) {
+    for (const [bucketKey, bucket] of rateBuckets) {
+      if (bucket.resetAt <= now) rateBuckets.delete(bucketKey);
+    }
+  }
+
   const bucket = rateBuckets.get(key);
   if (!bucket || bucket.resetAt <= now) {
     rateBuckets.set(key, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS });

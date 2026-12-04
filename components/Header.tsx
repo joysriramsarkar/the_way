@@ -28,6 +28,7 @@ export default function Header() {
     { href: '/events', label: `📅 ${t('nav.events', 'ইভেন্ট')}` },
     { href: '/organizations', label: `🏛️ ${t('nav.organizations', 'সংগঠন')}` },
     { href: '/feed', label: `🌐 ${t('nav.feed', 'ফিড')}` },
+    { href: '/assistant', label: '🤖 AI সহায়ক' },
     { href: '/directory', label: `👥 ${t('nav.directory', 'ডিরেক্টরি')}` },
     { href: '/groups', label: `📚 ${t('nav.groups', 'পাঠচক্র')}` },
     { href: '/solidarity', label: `✊ ${t('nav.solidarity', 'সংহতি')}` },

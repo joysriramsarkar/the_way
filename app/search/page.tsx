@@ -1,8 +1,8 @@
 'use client';
 
-import React, { useState, useEffect, Suspense } from 'react';
+import React, { useState, useEffect, useRef, Suspense } from 'react';
 import Link from 'next/link';
-import { useSearchParams } from 'next/navigation';
+import { useSearchParams, useRouter } from 'next/navigation';
 
 interface SearchResultItem {
   id: string;
@@ -27,40 +27,96 @@ interface ConceptMapping {
   description?: string;
 }
 
+type SearchCategory = 'all' | 'articles' | 'books' | 'research' | 'people' | 'groups';
+
+interface SearchResults {
+  articles: SearchResultItem[];
+  books: SearchResultItem[];
+  research: SearchResultItem[];
+  people: SearchResultItem[];
+  groups: SearchResultItem[];
+}
+
+const EMPTY_RESULTS: SearchResults = {
+  articles: [],
+  books: [],
+  research: [],
+  people: [],
+  groups: []
+};
+
 function SearchPageContent() {
   const searchParams = useSearchParams();
-  const initialQuery = searchParams.get('q') || '';
+  const router = useRouter();
+  const initialQuery = (searchParams.get('q') || '').trim();
 
   const [query, setQuery] = useState(initialQuery);
-  const [activeCategory, setActiveCategory] = useState<'all' | 'articles' | 'books' | 'research' | 'people' | 'groups'>('all');
+  const [submittedQuery, setSubmittedQuery] = useState(initialQuery);
+  const [activeCategory, setActiveCategory] = useState<SearchCategory>('all');
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const [concept, setConcept] = useState<ConceptMapping | null>(null);
-  const [results, setResults] = useState<{
-    articles: SearchResultItem[];
-    books: SearchResultItem[];
-    research: SearchResultItem[];
-    people: SearchResultItem[];
-    groups: SearchResultItem[];
-  }>({
-    articles: [],
-    books: [],
-    research: [],
-    people: [],
-    groups: []
-  });
+  const [results, setResults] = useState<SearchResults>(EMPTY_RESULTS);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const requestRef = useRef<AbortController | null>(null);
 
-  const performSearch = async (searchTerm: string, category: string) => {
-    if (!searchTerm.trim()) {
-      setResults({ articles: [], books: [], research: [], people: [], groups: [] });
+  // Debounced live search; keeps the URL shareable.
+  useEffect(() => {
+    const term = query.trim();
+    if (term === submittedQuery) return;
+
+    const timer = window.setTimeout(() => {
+      setSubmittedQuery(term);
+      router.replace(term ? `/search?q=${encodeURIComponent(term)}` : '/search', { scroll: false });
+    }, 350);
+
+    return () => window.clearTimeout(timer);
+  }, [query, submittedQuery, router]);
+
+  // Focus the search box with "/" from anywhere on the page.
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement | null;
+      const isTyping =
+        target?.tagName === 'INPUT' ||
+        target?.tagName === 'TEXTAREA' ||
+        Boolean(target?.isContentEditable);
+      if (event.key === '/' && !isTyping) {
+        event.preventDefault();
+        inputRef.current?.focus();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
+  // Fetch whenever the settled query or category changes; abort stale requests.
+  useEffect(() => {
+    requestRef.current?.abort();
+
+    if (!submittedQuery) {
+      setResults(EMPTY_RESULTS);
       setConcept(null);
+      setError(null);
+      setLoading(false);
       return;
     }
 
+    const controller = new AbortController();
+    requestRef.current = controller;
     setLoading(true);
-    try {
-      const res = await fetch(`/api/search?q=${encodeURIComponent(searchTerm)}&category=${encodeURIComponent(category)}`);
-      if (res.ok) {
+    setError(null);
+
+    void (async () => {
+      try {
+        const res = await fetch(
+          `/api/search?q=${encodeURIComponent(submittedQuery)}&category=${encodeURIComponent(activeCategory)}`,
+          { signal: controller.signal }
+        );
+        if (!res.ok) throw new Error(`Search failed: ${res.status}`);
         const data = await res.json();
+        if (controller.signal.aborted) return;
+
         setConcept(data.concept || null);
         setResults({
           articles: data.categories?.articles || data.results?.articles || [],
@@ -69,23 +125,26 @@ function SearchPageContent() {
           people: data.categories?.people || data.results?.people || [],
           groups: data.categories?.groups || data.results?.groups || []
         });
+      } catch (err) {
+        if (controller.signal.aborted || (err instanceof DOMException && err.name === 'AbortError')) {
+          return;
+        }
+        setError('অনুসন্ধান সম্পন্ন করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।');
+        setResults(EMPTY_RESULTS);
+        setConcept(null);
+      } finally {
+        if (!controller.signal.aborted) setLoading(false);
       }
-    } catch {
-      // Fallback
-    } finally {
-      setLoading(false);
-    }
-  };
+    })();
 
-  useEffect(() => {
-    if (initialQuery) {
-      performSearch(initialQuery, activeCategory);
-    }
-  }, [initialQuery, activeCategory]);
+    return () => controller.abort();
+  }, [submittedQuery, activeCategory]);
 
   const handleFormSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    performSearch(query, activeCategory);
+    const term = query.trim();
+    setSubmittedQuery(term);
+    router.replace(term ? `/search?q=${encodeURIComponent(term)}` : '/search', { scroll: false });
   };
 
   const allItems: SearchResultItem[] = [
@@ -137,7 +196,9 @@ function SearchPageContent() {
         {/* Search Bar Input */}
         <form onSubmit={handleFormSubmit} style={{ maxWidth: '640px', margin: '0 auto', display: 'flex', gap: '8px' }}>
           <input
+            ref={inputRef}
             type="text"
+            aria-label="অনুসন্ধান"
             placeholder="তত্ত্ব, বই, সাম্রাজ্যবাদ, উদ্বৃত্ত মূল্য..."
             value={query}
             onChange={(e) => setQuery(e.target.value)}
@@ -182,7 +243,7 @@ function SearchPageContent() {
         ].map((c) => (
           <button
             key={c.key}
-            onClick={() => setActiveCategory(c.key as any)}
+            onClick={() => setActiveCategory(c.key as SearchCategory)}
             style={{
               padding: '6px 14px',
               borderRadius: '16px',
@@ -228,13 +289,36 @@ function SearchPageContent() {
       )}
 
       {/* Results List */}
+      {error && (
+        <div
+          role="alert"
+          style={{
+            marginBottom: '18px',
+            padding: '12px 16px',
+            borderRadius: '10px',
+            background: 'rgba(196,18,48,0.12)',
+            border: '1px solid rgba(196,18,48,0.35)',
+            color: '#f87171',
+            fontSize: '0.9rem'
+          }}
+        >
+          {error}
+        </div>
+      )}
+
+      {!loading && submittedQuery && (
+        <p role="status" aria-live="polite" style={{ color: 'var(--text-muted)', fontSize: '0.88rem', margin: '0 0 12px' }}>
+          ‘{submittedQuery}’ — {allItems.length}টি ফলাফল
+        </p>
+      )}
+
       {loading ? (
-        <div style={{ textAlign: 'center', padding: '60px 0', color: 'var(--text-muted)' }}>
+        <div role="status" style={{ textAlign: 'center', padding: '60px 0', color: 'var(--text-muted)' }}>
           নলেজ গ্রাফ ও ডেটাবেজে অনুসন্ধান চলছে...
         </div>
       ) : allItems.length === 0 ? (
         <div className="card" style={{ padding: '40px', textAlign: 'center', color: 'var(--text-muted)', border: '1px solid var(--border-color)', borderRadius: '12px' }}>
-          {query ? `‘${query}’ সম্পর্কিত কোনো ফলাফল পাওয়া যায়নি। অন্য কোনো কি-ওয়ার্ড দিয়ে খুঁজুন।` : 'সার্চ বক্সে যেকোনো শব্দ লিখে খুঁজুন।'}
+          {submittedQuery ? `‘${submittedQuery}’ সম্পর্কিত কোনো ফলাফল পাওয়া যায়নি। অন্য কোনো কি-ওয়ার্ড দিয়ে খুঁজুন।` : 'সার্চ বক্সে যেকোনো শব্দ লিখে খুঁজুন।'}
         </div>
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>

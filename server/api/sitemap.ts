@@ -79,6 +79,13 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
+  <!-- Assistant -->
+  <url>
+    <loc>${baseUrl}/assistant</loc>
+    <lastmod>${now}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
   <!-- Feed -->
   <url>
     <loc>${baseUrl}/feed</loc>
