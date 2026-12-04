@@ -30,6 +30,38 @@
   white-space: nowrap;
 }
 
+/* Keyboard focus must stay visible on both light and dark surfaces. */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid var(--crimson-primary);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+.btn-solid-crimson:focus-visible,
+.btn-auth-signup:focus-visible {
+  outline-color: var(--gold-bright);
+}
+
+.subscribe-input::placeholder {
+  color: #9ca3af;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 @media (max-width: 860px) {
   .header-solidarity-btn {
     display: none !important;
@@ -117,14 +149,14 @@
 
   /* Footer: compact 2-column link grid */
   .theway-footer {
-    padding: 1.4rem 0 0.7rem;
-    margin-top: 1.5rem;
+    padding: 1rem 0 0.5rem;
+    margin-top: 1rem;
   }
 
   .footer-top-grid {
     grid-template-columns: 1fr 1fr;
-    gap: 0.85rem 0.8rem;
-    margin-bottom: 0.8rem;
+    gap: 0.6rem;
+    margin-bottom: 0.6rem;
   }
 
   .footer-brand-col,
@@ -142,7 +174,7 @@
 
   .footer-motto-box {
     padding: 0.35rem 0.6rem;
-    font-size: 0.72rem;
+    font-size: 0.76rem;
     line-height: 1.5;
   }
 
@@ -153,11 +185,11 @@
   }
 
   .footer-links-list {
-    gap: 0.22rem;
+    gap: 0.15rem;
   }
 
   .footer-links-list a {
-    font-size: 0.75rem;
+    font-size: 0.78rem;
     line-height: 1.35;
   }
 
@@ -174,8 +206,8 @@
     flex-direction: column;
     align-items: flex-start;
     gap: 0.3rem;
-    padding-top: 0.7rem;
-    font-size: 0.68rem;
+    padding-top: 0.55rem;
+    font-size: 0.75rem;
     line-height: 1.55;
   }
 

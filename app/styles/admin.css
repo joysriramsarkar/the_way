@@ -52,21 +52,8 @@
 /* ── RESET & BASE ─────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-html, body {
-  height: 100%;
-  font-family: var(--font-sans);
-  background: var(--content-bg);
-  color: var(--text-primary);
-  font-size: 14px;
-  line-height: 1.5;
-  -webkit-font-smoothing: antialiased;
-}
-
-/* ── LAYOUT ───────────────────────────────────────────────── */
-body {
-  display: flex;
-  min-height: 100vh;
-}
+/* Admin styles must not redefine html/body: this stylesheet is global.
+   The portal layout owns body background, font size and flex flow. */
 
 /* ── SIDEBAR ──────────────────────────────────────────────── */
 .sidebar {
@@ -2360,7 +2347,7 @@ body.modal-open {
 
 /* Touch targets for mobile */
 @media (max-width: 768px) {
-  button, .hs-btn, .hs-icon-btn, a {
+  button, .hs-btn, .hs-icon-btn {
     min-height: 44px;
     min-width: 44px;
     display: inline-flex;

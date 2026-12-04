@@ -1,5 +1,6 @@
 /* ── Unified Design Variables for The Way ──────────────────── */
 :root {
+  --crimson-primary: #c2182b;
   --crimson-light: #e52b3c;
   --crimson-dark: #8b0e1b;
   --crimson-glow: rgba(194, 24, 43, 0.22);
@@ -7,6 +8,7 @@
   --gold-accent: #d97706;
   --gold-bright: #f59e0b;
   --gold-subtle: rgba(217, 119, 6, 0.12);
+  --bg-body: #f8f6f0;
   --bg-card: #ffffff;
   --bg-card-hover: #faf8f5;
   --bg-header: rgba(248, 246, 240, 0.94);
@@ -84,8 +86,8 @@
   --bg-ticker: #06080d;
   --text-ticker: #f3f4f6;
   --text-primary: #f3f4f6;
-  --text-secondary: #9ca3af;
-  --text-muted: #6b7280;
+  --text-secondary: #cbd5e1;
+  --text-muted: #9ca3af;
   --border-color: #1f2937;
   --border-strong: #374151;
   --border-crimson: rgba(229, 43, 60, 0.35);
