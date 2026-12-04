@@ -3,6 +3,7 @@
  */
 
 import sql from './_lib/db';
+import { getAllNews } from '@/lib/news';
 import type { ApiRequest, ApiResponse } from '@/types';
 
 function escapeXml(unsafe: string | null | undefined): string {
@@ -78,6 +79,13 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     <lastmod>${now}</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
+  </url>
+  <!-- News -->
+  <url>
+    <loc>${baseUrl}/news</loc>
+    <lastmod>${now}</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
   </url>
   <!-- Assistant -->
   <url>
@@ -165,6 +173,16 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     </image:image>` : ''}
   </url>\n`;
     }
+  });
+
+  // News analysis
+  getAllNews().forEach((item) => {
+    xml += `  <url>
+    <loc>${baseUrl}/news/${escapeXml(item.slug)}</loc>
+    <lastmod>${item.date}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>\n`;
   });
 
   xml += `</urlset>`;
