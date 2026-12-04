@@ -29,10 +29,9 @@ export default function Logo({
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 460 70"
       height={height}
-      width="auto"
       fill="none"
       className={className}
-      style={{ display: 'block', maxHeight: '100%', ...style }}
+      style={{ display: 'block', width: 'auto', maxHeight: '100%', ...style }}
       aria-label="দ্য ওয়ে (The Way)"
       role="img"
     >

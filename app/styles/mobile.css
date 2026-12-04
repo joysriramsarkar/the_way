@@ -271,6 +271,16 @@
     line-height: 1.5 !important;
   }
 
+  /* About */
+  .about-page h1 {
+    font-size: 1.65rem !important;
+    line-height: 1.5 !important;
+  }
+
+  .about-page h2 {
+    font-size: 1.2rem !important;
+  }
+
   .search-page form {
     gap: 6px !important;
   }
