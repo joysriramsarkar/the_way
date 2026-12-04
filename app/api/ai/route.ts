@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 
 const GEMINI_URL =
   'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions';
-const DEFAULT_MODEL = 'gemini-2.5-flash';
+const DEFAULT_MODEL = 'gemini-3.5-flash-lite';
 
 const RATE_LIMIT_WINDOW_MS = 60_000;
 const configuredRateLimit = Number(process.env.AI_RATE_LIMIT_PER_MINUTE);
