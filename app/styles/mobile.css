@@ -265,6 +265,39 @@
     margin-top: 4px;
   }
 
+  /* Action centre: its desktop 40px padding + two-column grid overflowed
+     a 400px viewport and clipped the right side of the cards. */
+  .action-center-section {
+    padding: 1.5rem 1rem !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    overflow: hidden;
+  }
+
+  .action-center-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 1rem !important;
+    min-width: 0;
+  }
+
+  .action-center-intro,
+  .action-cards-duo,
+  .action-item-card,
+  .newsletter-subscribe-box {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box;
+  }
+
+  .action-center-intro h2,
+  .action-center-intro p,
+  .newsletter-subscribe-box h3,
+  .newsletter-subscribe-box p {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
   /* Search */
   .search-page h1 {
     font-size: 1.55rem !important;
