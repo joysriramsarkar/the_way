@@ -472,6 +472,7 @@ button {
 
 .nav-sec-link {
   display: inline-block;
+  flex: 0 0 auto;
   padding: 0.45rem 0.85rem;
   font-size: 0.9rem;
   font-weight: 600;
@@ -1043,8 +1044,8 @@ button {
   background: #080a0f;
   color: #e5e7eb;
   border-top: 3px solid var(--crimson-primary);
-  padding: 4rem 0 2rem;
-  margin-top: 5rem;
+  padding: 3rem 0 1.5rem;
+  margin-top: 3.5rem;
 }
 
 .footer-top-grid {

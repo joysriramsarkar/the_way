@@ -57,7 +57,7 @@ export default async function NewsArticlePage({ params }: PageProps) {
   };
 
   return (
-    <div className="container" style={{ maxWidth: '1080px', margin: '0 auto', padding: '24px 20px 70px' }}>
+    <div className="container news-article" style={{ maxWidth: '1080px', margin: '0 auto', padding: '24px 20px 70px' }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       <nav aria-label="ব্রেডক্রাম্ব" style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '14px' }}>

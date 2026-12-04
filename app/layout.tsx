@@ -49,7 +49,7 @@ export default function RootLayout({
             <AuthProvider>
               <div className="main-wrapper">
                 <Header />
-                <main id="main-content" style={{ minHeight: '80vh' }}>
+                <main id="main-content">
                   {children}
                 </main>
                 <Footer />

@@ -100,7 +100,7 @@ export default function AssistantPage() {
   };
 
   return (
-    <div className="container" style={{ maxWidth: '900px', margin: '0 auto', padding: '24px 20px 70px' }}>
+    <div className="container assistant-page" style={{ maxWidth: '900px', margin: '0 auto', padding: '24px 20px 70px' }}>
       <div
         style={{
           background: 'linear-gradient(135deg, rgba(20,5,8,0.96) 0%, rgba(10,3,5,0.99) 100%)',

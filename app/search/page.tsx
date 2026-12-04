@@ -173,7 +173,7 @@ function SearchPageContent() {
   };
 
   return (
-    <div className="container" style={{ maxWidth: '1080px', margin: '0 auto', padding: '24px 20px 60px' }}>
+    <div className="container search-page" style={{ maxWidth: '1080px', margin: '0 auto', padding: '24px 20px 60px' }}>
       {/* Search Header Hero */}
       <div
         style={{
@@ -232,7 +232,7 @@ function SearchPageContent() {
       </div>
 
       {/* Category Tabs */}
-      <div style={{ display: 'flex', gap: '8px', overflowX: 'auto', paddingBottom: '8px', marginBottom: '24px', borderBottom: '1px solid var(--border-color)' }}>
+      <div className="search-tabs" style={{ display: 'flex', gap: '8px', overflowX: 'auto', paddingBottom: '8px', marginBottom: '24px', borderBottom: '1px solid var(--border-color)' }}>
         {[
           { key: 'all', label: 'সব ফলাফল' },
           { key: 'articles', label: '📄 প্রবন্ধ' },
@@ -241,9 +241,7 @@ function SearchPageContent() {
           { key: 'people', label: '👥 ব্যক্তিত্ব' },
           { key: 'groups', label: '🚩 পাঠচক্র ও গ্রুপ' }
         ].map((c) => (
-          <button
-            key={c.key}
-            onClick={() => setActiveCategory(c.key as SearchCategory)}
+          <button key={c.key} className="search-tab" onClick={() => setActiveCategory(c.key as SearchCategory)}
             style={{
               padding: '6px 14px',
               borderRadius: '16px',

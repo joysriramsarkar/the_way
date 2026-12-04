@@ -1,0 +1,288 @@
+/* ==========================================================================
+   THE WAY — Mobile & small-screen refinements
+   Kept outside the Tailwind component layer so these rules reliably win.
+   ========================================================================== */
+
+/* The section nav is a horizontal scroller: never let flex shrink the labels
+   into each other (the bug visible on 360–390px screens). */
+.nav-sections-scroll {
+  -webkit-overflow-scrolling: touch;
+  scroll-padding-inline: 0.75rem;
+  overscroll-behavior-x: contain;
+}
+
+.nav-sec-link {
+  flex: 0 0 auto;
+  min-width: max-content;
+}
+
+.search-tabs {
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.search-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.search-tab {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+@media (max-width: 860px) {
+  .header-solidarity-btn {
+    display: none !important;
+  }
+
+  .header-main-row {
+    gap: 0.5rem;
+    min-width: 0;
+  }
+
+  .header-brand {
+    flex-shrink: 0;
+    min-width: 0;
+  }
+
+  .header-controls {
+    gap: 0.4rem;
+    min-width: 0;
+  }
+
+  .header-controls form {
+    min-width: 0;
+  }
+
+  .header-controls input {
+    width: 104px !important;
+    min-width: 0;
+  }
+
+  .brand-logo-svg {
+    max-width: 165px !important;
+  }
+
+  .nav-sec-link {
+    padding: 0.45rem 0.7rem;
+    font-size: 0.86rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding-inline: 0.85rem;
+  }
+
+  /* Search category chips must scroll, not shrink into each other */
+  .search-tabs {
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .search-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .search-tab {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    font-size: 0.8rem !important;
+    padding: 6px 11px !important;
+  }
+
+  /* Header: logo + compact search + menu must fit in 360px */
+  .brand-logo-svg {
+    height: 34px !important;
+    max-width: 145px !important;
+  }
+
+  .header-controls input {
+    width: 88px !important;
+  }
+
+  .header-controls input::placeholder {
+    font-size: 0.72rem;
+  }
+
+  .nav-sections-scroll {
+    gap: 0.1rem;
+    padding-block: 0.3rem;
+  }
+
+  .nav-sec-link {
+    padding: 0.4rem 0.62rem;
+    font-size: 0.82rem;
+  }
+
+  /* Footer: compact 2-column link grid */
+  .theway-footer {
+    padding: 1.4rem 0 0.7rem;
+    margin-top: 1.5rem;
+  }
+
+  .footer-top-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.85rem 0.8rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .footer-brand-col,
+  .footer-newsletter-col {
+    grid-column: 1 / -1;
+  }
+
+  .footer-brand-col svg {
+    height: 30px !important;
+  }
+
+  .footer-brand-col p {
+    display: none;
+  }
+
+  .footer-motto-box {
+    padding: 0.35rem 0.6rem;
+    font-size: 0.72rem;
+    line-height: 1.5;
+  }
+
+  .footer-col-title {
+    font-size: 0.88rem;
+    margin-bottom: 0.35rem;
+    padding-bottom: 0.3rem;
+  }
+
+  .footer-links-list {
+    gap: 0.22rem;
+  }
+
+  .footer-links-list a {
+    font-size: 0.75rem;
+    line-height: 1.35;
+  }
+
+  .footer-newsletter-col p,
+  .footer-newsletter-col .footer-col-title {
+    display: none;
+  }
+
+  .subscribe-form-row {
+    gap: 0.3rem;
+  }
+
+  .footer-bottom-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.3rem;
+    padding-top: 0.7rem;
+    font-size: 0.68rem;
+    line-height: 1.55;
+  }
+
+  .footer-bottom-bar > div:last-child {
+    gap: 0.7rem;
+    flex-wrap: wrap;
+  }
+
+  /* News index */
+  .news-index > header {
+    padding: 1.5rem 1.1rem !important;
+    border-radius: 14px !important;
+  }
+
+  .news-index h1 {
+    font-size: 1.65rem !important;
+    line-height: 1.45 !important;
+  }
+
+  .news-index article {
+    padding: 16px !important;
+    border-radius: 12px !important;
+  }
+
+  .news-index h2 {
+    font-size: 1.16rem !important;
+    line-height: 1.55 !important;
+  }
+
+  .news-index p {
+    font-size: 0.9rem !important;
+  }
+
+  /* News article */
+  .news-article {
+    padding-top: 16px !important;
+  }
+
+  .news-article h1 {
+    font-size: 1.7rem !important;
+    line-height: 1.5 !important;
+  }
+
+  .news-article h2 {
+    font-size: 1.28rem !important;
+    line-height: 1.6 !important;
+  }
+
+  .news-article p {
+    font-size: 1rem !important;
+    line-height: 1.95 !important;
+  }
+
+  .news-article aside {
+    margin-top: 4px;
+  }
+
+  /* Search */
+  .search-page h1 {
+    font-size: 1.55rem !important;
+    line-height: 1.5 !important;
+  }
+
+  .search-page form {
+    gap: 6px !important;
+  }
+
+  .search-page form button {
+    padding-inline: 14px !important;
+    font-size: 0.86rem !important;
+  }
+
+  /* Assistant */
+  .assistant-page h1 {
+    font-size: 1.55rem !important;
+    line-height: 1.5 !important;
+  }
+
+  .assistant-page form {
+    flex-wrap: wrap;
+  }
+
+  .assistant-page form input {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .assistant-page form button {
+    flex: 1 1 auto;
+  }
+}
+
+@media (max-width: 380px) {
+  .brand-logo-svg {
+    max-width: 128px !important;
+    height: 30px !important;
+  }
+
+  .header-controls input {
+    width: 76px !important;
+  }
+
+  .news-index h1 {
+    font-size: 1.45rem !important;
+  }
+
+  .news-article h1 {
+    font-size: 1.5rem !important;
+  }
+}

@@ -23,7 +23,7 @@ export default function NewsIndexPage() {
   const totalWords = articles.reduce((sum, article) => sum + article.wordCount, 0);
 
   return (
-    <div className="container" style={{ maxWidth: '1100px', margin: '0 auto', padding: '28px 20px 70px' }}>
+    <div className="container news-index" style={{ maxWidth: '1100px', margin: '0 auto', padding: '28px 20px 70px' }}>
       <header
         style={{
           background: 'linear-gradient(135deg, rgba(20,5,8,0.97) 0%, rgba(10,3,5,0.99) 100%)',

@@ -76,7 +76,7 @@ export default function Header() {
               </form>
 
               {/* Join Solidarity */}
-              <Link href="/solidarity" className="btn-solid-crimson">
+              <Link href="/solidarity" className="btn-solid-crimson header-solidarity-btn">
                 ✊ <span>{t('nav.organize', 'সংগঠিত হোন')}</span>
               </Link>
 
