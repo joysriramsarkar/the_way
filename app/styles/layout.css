@@ -1,87 +1,23 @@
+/* ── layout.css (Migrated to Tailwind Layer Components) ── */
+
+@keyframes pulseLive {
+  0% { transform: scale(0.9); opacity: 1; }
+  50% { transform: scale(1.4); opacity: 0.4; }
+  100% { transform: scale(0.9); opacity: 1; }
+}
+
+@keyframes marqueeScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@layer components {
 /* ==========================================================================
    THE WAY (দ্য ওয়ে) — Core Design System & Stylesheet
    International Socialist Editorial & Movement Portal
    ========================================================================== */
 
-/* Fonts loaded via <link> in app/layout.tsx */
-
-:root {
-  /* Revolutionary Color Palette */
-  --crimson-primary: #c2182b;
-  --crimson-light: #e52b3c;
-  --crimson-dark: #8b0e1b;
-  --crimson-glow: rgba(194, 24, 43, 0.22);
-  --crimson-subtle: rgba(194, 24, 43, 0.08);
-
-  --gold-accent: #d97706;
-  --gold-bright: #f59e0b;
-  --gold-subtle: rgba(217, 119, 6, 0.12);
-
-  /* Light / Warm Editorial Paper Theme (Default) */
-  --bg-body: #f8f6f0;
-  --bg-card: #ffffff;
-  --bg-card-hover: #faf8f5;
-  --bg-header: rgba(248, 246, 240, 0.94);
-  --bg-nav: #ffffff;
-  --bg-ticker: #0d1117;
-  --text-ticker: #f3f4f6;
-
-  --text-primary: #111827;
-  --text-secondary: #4b5563;
-  --text-muted: #6b7280;
-  --text-on-crimson: #ffffff;
-
-  --border-color: #e5e0d8;
-  --border-strong: #d1c9bd;
-  --border-crimson: rgba(194, 24, 43, 0.35);
-
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
-  --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.08);
-  --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.12);
-  --shadow-glow: 0 0 20px rgba(194, 24, 43, 0.25);
-
-  /* Typography Stacks */
-  --font-bengali-sans: 'Hind Siliguri', 'Anek Bangla', system-ui, sans-serif;
-  --font-bengali-serif: 'Noto Serif Bengali', 'Newsreader', Georgia, serif;
-  --font-latin-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-latin-serif: 'Playfair Display', 'Cinzel', Georgia, serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 14px;
-  --radius-full: 9999px;
-
-  --container-width: 1280px;
-  --header-height: 80px;
-  --ticker-height: 38px;
-  --transition-fast: 0.18s ease;
-  --transition-normal: 0.3s ease;
-}
-
 /* Dark Theme Overrides */
-[data-theme="dark"] {
-  --bg-body: #0a0d14;
-  --bg-card: #121722;
-  --bg-card-hover: #181f2d;
-  --bg-header: rgba(10, 13, 20, 0.94);
-  --bg-nav: #121722;
-  --bg-ticker: #06080d;
-  --text-ticker: #f3f4f6;
-
-  --text-primary: #f3f4f6;
-  --text-secondary: #9ca3af;
-  --text-muted: #6b7280;
-
-  --border-color: #1f2937;
-  --border-strong: #374151;
-  --border-crimson: rgba(229, 43, 60, 0.35);
-
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
-  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.45);
-  --shadow-lg: 0 12px 35px rgba(0, 0, 0, 0.6);
-}
-
 /* Base Reset */
 *, *::before, *::after {
   box-sizing: border-box;
@@ -191,11 +127,7 @@ button {
   animation: pulseLive 1.5s infinite;
 }
 
-@keyframes pulseLive {
-  0% { transform: scale(0.9); opacity: 1; }
-  50% { transform: scale(1.4); opacity: 0.4; }
-  100% { transform: scale(0.9); opacity: 1; }
-}
+
 
 .ticker-marquee {
   flex: 1;
@@ -232,10 +164,7 @@ button {
   font-weight: bold;
 }
 
-@keyframes marqueeScroll {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
+
 
 .ticker-actions {
   display: flex;
@@ -1692,4 +1621,5 @@ body.mobile-drawer-active {
   padding: 10px;
   z-index: 9999;
   box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+}
 }

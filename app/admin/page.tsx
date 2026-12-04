@@ -63,33 +63,33 @@ export default function AdminPage() {
 
   if (isLoading || !user) {
     return (
-      <div style={{ maxWidth: '800px', margin: '60px auto', textAlign: 'center', color: 'var(--text-muted)' }}>
+      <div className="max-w-[800px] mx-auto my-16 text-center text-text-muted">
         অ্যাডমিন প্যানেল যাচাই করা হচ্ছে...
       </div>
     );
   }
 
   return (
-    <div className="admin-page page-wrap" style={{ maxWidth: '1140px', margin: '36px auto', padding: '0 20px' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '28px', flexWrap: 'wrap', gap: '16px' }}>
+    <div className="max-w-[1140px] mx-auto my-9 px-5">
+      <div className="flex justify-between items-center mb-7 flex-wrap gap-4">
         <div>
-          <h1 style={{ fontSize: '28px', fontWeight: 800, margin: '0 0 6px', color: 'var(--text-primary)' }}>
+          <h1 className="text-2xl md:text-3xl font-extrabold mb-1.5 text-text-primary">
             ⚙️ সম্পাদকীয় ও অ্যাডমিন কন্ট্রোল রুম (Editorial HQ)
           </h1>
-          <p style={{ color: 'var(--text-secondary)', fontSize: '14.5px', margin: 0 }}>
+          <p className="text-text-secondary text-sm m-0">
             স্বাগতম, <strong>{user.name}</strong> ({user.role}) — লেখা যাচাই, প্রকাশনা ও নেটওয়ার্ক নিয়ন্ত্রণ।
           </p>
         </div>
-        <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+        <div className="flex gap-2.5 flex-wrap">
           <Link
             href="/admin/editor"
-            style={{ background: '#c2182b', color: '#fff', padding: '10px 18px', borderRadius: '8px', textDecoration: 'none', fontWeight: 700, fontSize: '13.5px' }}
+            className="bg-crimson-primary hover:bg-crimson-light text-white px-4 py-2.5 rounded-lg no-underline font-bold text-xs md:text-sm transition-colors shadow-sm"
           >
             ✏️ আর্টিকেল এডিটর
           </Link>
           <Link
             href="/submit"
-            style={{ background: 'var(--bg-card)', color: 'var(--text-primary)', border: '1px solid var(--border-color)', padding: '10px 16px', borderRadius: '8px', textDecoration: 'none', fontWeight: 600, fontSize: '13.5px' }}
+            className="bg-bg-card hover:bg-bg-card-hover text-text-primary border border-border px-4 py-2.5 rounded-lg no-underline font-semibold text-xs md:text-sm transition-colors shadow-sm"
           >
             ✍️ পাবলিক সাবমিশন
           </Link>
@@ -97,91 +97,89 @@ export default function AdminPage() {
       </div>
 
       {/* Admin Stats Overview */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '18px', marginBottom: '32px' }}>
-        <div className="card" style={{ padding: '20px', borderLeft: '4px solid #c2182b' }}>
-          <span style={{ fontSize: '12px', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>বিবেচনাধীন আবেদন</span>
-          <div style={{ fontSize: '26px', fontWeight: 800, color: '#c2182b', marginTop: '6px' }}>
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4.5 mb-8">
+        <div className="p-5 border-l-4 border-crimson-primary bg-bg-card rounded-xl shadow-sm border border-border">
+          <span className="text-xs font-bold text-text-muted uppercase tracking-wider">বিবেচনাধীন আবেদন</span>
+          <div className="text-2xl font-extrabold text-crimson-primary mt-1.5">
             {submissions.filter((s) => s.status === 'pending').length}
           </div>
         </div>
-        <div className="card" style={{ padding: '20px', borderLeft: '4px solid #16a34a' }}>
-          <span style={{ fontSize: '12px', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>ডাটাবেজ ইঞ্জিন</span>
-          <div style={{ fontSize: '18px', fontWeight: 800, color: '#16a34a', marginTop: '10px' }}>
+        <div className="p-5 border-l-4 border-green-600 bg-bg-card rounded-xl shadow-sm border border-border">
+          <span className="text-xs font-bold text-text-muted uppercase tracking-wider">ডাটাবেজ ইঞ্জিন</span>
+          <div className="text-lg font-extrabold text-green-600 mt-2.5">
             Neon Cloud Postgres
           </div>
         </div>
-        <div className="card" style={{ padding: '20px', borderLeft: '4px solid #0284c7' }}>
-          <span style={{ fontSize: '12px', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase' }}>সক্রিয় ভাষা</span>
-          <div style={{ fontSize: '26px', fontWeight: 800, color: '#0284c7', marginTop: '6px' }}>
-            ৯টি ভাষা
+        <div className="p-5 border-l-4 border-sky-600 bg-bg-card rounded-xl shadow-sm border border-border">
+          <span className="text-xs font-bold text-text-muted uppercase tracking-wider">সক্রিয় ভাষা</span>
+          <div className="text-2xl font-extrabold text-sky-600 mt-1.5">
+            ১১টি ভাষা
           </div>
         </div>
       </div>
 
       {/* Tabs */}
-      <div style={{ display: 'flex', gap: '10px', marginBottom: '22px' }}>
+      <div className="flex gap-2.5 mb-5.5">
         <button
           type="button"
           onClick={() => setActiveTab('submissions')}
-          style={{
-            padding: '10px 18px',
-            borderRadius: '8px',
-            border: 'none',
-            background: activeTab === 'submissions' ? '#c2182b' : 'var(--bg-card)',
-            color: activeTab === 'submissions' ? '#fff' : 'var(--text-primary)',
-            fontWeight: 700,
-            cursor: 'pointer'
-          }}
+          className="px-4.5 py-2.5 rounded-lg font-bold cursor-pointer transition-colors bg-crimson-primary text-white shadow-sm"
         >
           📋 জমাকৃত আবেদনসমূহ
         </button>
       </div>
 
       {/* Submissions Table */}
-      <div className="card" style={{ padding: '24px', overflowX: 'auto' }}>
-        <h3 style={{ margin: '0 0 16px', fontSize: '18px' }}>জমাকৃত আর্টিকেলের তালিকা</h3>
+      <div className="p-6 overflow-x-auto bg-bg-card rounded-xl border border-border shadow-sm">
+        <h3 className="m-0 mb-4 text-lg font-bold text-text-primary">জমাকৃত আর্টিকেলের তালিকা</h3>
         {loadingData ? (
-          <p style={{ color: 'var(--text-muted)' }}>লোড হচ্ছে...</p>
+          <p className="text-text-muted">লোড হচ্ছে...</p>
         ) : submissions.length === 0 ? (
-          <div style={{ textAlign: 'center', padding: '30px', color: 'var(--text-muted)' }}>
+          <div className="text-center py-8 text-text-muted">
             কোনো বিবেচনাধীন আবেদন নেই।
           </div>
         ) : (
-          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13.5px' }}>
+          <table className="w-full border-collapse text-xs md:text-sm">
             <thead>
-              <tr style={{ background: 'var(--bg-body)', borderBottom: '1px solid var(--border-color)' }}>
-                <th style={{ padding: '12px 14px', textAlign: 'left' }}>শিরোনাম</th>
-                <th style={{ padding: '12px 14px', textAlign: 'left' }}>লেখক</th>
-                <th style={{ padding: '12px 14px', textAlign: 'left' }}>বিভাগ</th>
-                <th style={{ padding: '12px 14px', textAlign: 'left' }}>অবস্থা</th>
-                <th style={{ padding: '12px 14px', textAlign: 'left' }}>পদক্ষেপ</th>
+              <tr className="bg-bg-body border-b border-border">
+                <th className="p-3 text-left font-semibold">শিরোনাম</th>
+                <th className="p-3 text-left font-semibold">লেখক</th>
+                <th className="p-3 text-left font-semibold">বিভাগ</th>
+                <th className="p-3 text-left font-semibold">অবস্থা</th>
+                <th className="p-3 text-left font-semibold">পদক্ষেপ</th>
               </tr>
             </thead>
             <tbody>
               {submissions.map((s) => (
-                <tr key={s.id} style={{ borderBottom: '1px solid var(--border-color)' }}>
-                  <td style={{ padding: '12px 14px' }}><strong>{s.title}</strong></td>
-                  <td style={{ padding: '12px 14px' }}>{s.author_name}</td>
-                  <td style={{ padding: '12px 14px' }}>{s.section}</td>
-                  <td style={{ padding: '12px 14px' }}>
-                    <span className="role-badge" style={{ background: s.status === 'approved' ? '#16a34a' : s.status === 'rejected' ? '#dc2626' : '#d97706' }}>
+                <tr key={s.id} className="border-b border-border">
+                  <td className="p-3"><strong>{s.title}</strong></td>
+                  <td className="p-3 text-text-secondary">{s.author_name}</td>
+                  <td className="p-3 text-text-secondary">{s.section}</td>
+                  <td className="p-3">
+                    <span className={`px-2.5 py-1 rounded text-white text-xs font-bold ${
+                      s.status === 'approved'
+                        ? 'bg-green-600'
+                        : s.status === 'rejected'
+                        ? 'bg-red-600'
+                        : 'bg-amber-600'
+                    }`}>
                       {s.status}
                     </span>
                   </td>
-                  <td style={{ padding: '12px 14px', display: 'flex', gap: '8px' }}>
+                  <td className="p-3 flex gap-2">
                     {s.status === 'pending' && (
                       <>
                         <button
                           type="button"
                           onClick={() => handleAction(s.id, 'approved')}
-                          style={{ background: '#16a34a', color: '#fff', border: 'none', padding: '6px 12px', borderRadius: '6px', cursor: 'pointer', fontSize: '12px', fontWeight: 700 }}
+                          className="bg-green-600 hover:bg-green-700 text-white px-3 py-1.5 rounded-md cursor-pointer text-xs font-bold transition-colors"
                         >
                           ✓ অনুমোদন
                         </button>
                         <button
                           type="button"
                           onClick={() => handleAction(s.id, 'rejected')}
-                          style={{ background: '#dc2626', color: '#fff', border: 'none', padding: '6px 12px', borderRadius: '6px', cursor: 'pointer', fontSize: '12px', fontWeight: 700 }}
+                          className="bg-red-600 hover:bg-red-700 text-white px-3 py-1.5 rounded-md cursor-pointer text-xs font-bold transition-colors"
                         >
                           ✕ বাতিল
                         </button>

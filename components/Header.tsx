@@ -46,8 +46,8 @@ export default function Header() {
     <>
       <SolidarityTicker />
 
-      <header className="theway-header" role="banner">
-        <div className="container">
+      <header className="theway-header w-full" role="banner">
+        <div className="container mx-auto">
           <div className="header-main-row">
             {/* Brand Logo */}
             <Link href="/" className="header-brand" title="The Way Home" aria-label="The Way Homepage">
@@ -57,43 +57,17 @@ export default function Header() {
             {/* Header Controls */}
             <div className="header-controls">
               {/* Quick Search */}
-              <form onSubmit={handleSearch} style={{ display: 'flex', alignItems: 'center' }}>
-                <div
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    background: 'var(--bg-card)',
-                    border: '1px solid var(--border-color)',
-                    borderRadius: '20px',
-                    padding: '4px 12px',
-                    gap: '6px'
-                  }}
-                >
-                  <span style={{ fontSize: '13px', color: 'var(--text-muted)' }}>🔍</span>
+              <form onSubmit={handleSearch} className="flex items-center">
+                <div className="flex items-center bg-bg-card border border-border rounded-full px-3 py-1 gap-1.5 focus-within:border-crimson-primary transition-colors">
+                  <span className="text-xs text-text-muted">🔍</span>
                   <input
                     type="text"
                     placeholder={t('nav.search_placeholder', 'অনুসন্ধান...')}
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    style={{
-                      background: 'transparent',
-                      border: 'none',
-                      outline: 'none',
-                      color: 'var(--text-primary)',
-                      fontSize: '13px',
-                      width: '130px'
-                    }}
+                    className="bg-transparent border-none outline-none text-text-primary text-xs w-28 md:w-36 placeholder:text-text-muted"
                   />
-                  <kbd
-                    style={{
-                      fontSize: '10px',
-                      padding: '2px 5px',
-                      borderRadius: '4px',
-                      background: 'var(--bg-body)',
-                      border: '1px solid var(--border-color)',
-                      color: 'var(--text-muted)'
-                    }}
-                  >
+                  <kbd className="text-[10px] px-1.5 py-0.5 rounded bg-bg-body text-text-muted border border-border">
                     ↵
                   </kbd>
                 </div>
@@ -107,7 +81,7 @@ export default function Header() {
               {/* Auth Controls */}
               <div className="header-auth-group">
                 {user ? (
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <div className="flex items-center gap-2">
                     <Link href="/profile?user=me" className="header-user-pill">
                       <span className="header-user-avatar-sm">
                         {(user.name || user.email || 'U').slice(0, 2).toUpperCase()}
@@ -130,7 +104,7 @@ export default function Header() {
                     </button>
                   </div>
                 ) : (
-                  <div style={{ display: 'flex', gap: '6px' }}>
+                  <div className="flex gap-1.5">
                     <Link href="/login" className="btn-auth-header btn-auth-login">
                       🔑 <span>{t('nav.login', 'লগইন')}</span>
                     </Link>
@@ -155,8 +129,8 @@ export default function Header() {
         </div>
 
         {/* Section Navigation Strip */}
-        <div className="header-nav-strip">
-          <div className="container">
+        <div className="header-nav-strip w-full">
+          <div className="container mx-auto">
             <div className="nav-strip-inner">
               <nav className="nav-sections-scroll" aria-label="Main Navigation">
                 {navLinks.map((link) => {
@@ -178,28 +152,17 @@ export default function Header() {
 
         {/* Mobile Navigation Drawer */}
         {mobileMenuOpen && (
-          <div
-            style={{
-              borderTop: '1px solid var(--border-color)',
-              background: 'var(--bg-card)',
-              padding: '16px 20px',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '10px'
-            }}
-          >
+          <div className="border-t border-border bg-bg-card px-5 py-4 flex flex-col gap-2.5 md:hidden animate-fade-in">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
-                style={{
-                  color: pathname === link.href ? '#c2182b' : 'var(--text-primary)',
-                  fontWeight: pathname === link.href ? 700 : 500,
-                  textDecoration: 'none',
-                  fontSize: '14px',
-                  padding: '6px 0'
-                }}
+                className={`py-1.5 text-sm transition-colors ${
+                  pathname === link.href
+                    ? 'text-crimson-primary font-bold'
+                    : 'text-text-primary hover:text-crimson-primary font-medium'
+                }`}
               >
                 {link.label}
               </Link>

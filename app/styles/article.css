@@ -1,3 +1,6 @@
+/* ── article.css (Migrated to Tailwind Layer Components) ── */
+
+@layer components {
 /* ==========================================================================
    THE WAY (দ্য ওয়ে) — Article & Longform Reader Stylesheet
    ========================================================================== */
@@ -427,4 +430,5 @@
     flex-direction: column;
     text-align: center;
   }
+}
 }

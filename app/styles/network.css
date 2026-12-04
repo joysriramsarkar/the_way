@@ -1,3 +1,6 @@
+/* ── network.css (Migrated to Tailwind Layer Components) ── */
+
+@layer components {
 /* ═══════════════════════════════════════════════════════════════
    THE WAY — Network CSS
    Socialist Network Components: Feed, Profiles, Directory, Groups
@@ -1329,4 +1332,5 @@
   .profile-actions-row { justify-content: center; }
   .directory-search-bar { flex-direction: column; }
   .directory-tabs { overflow-x: auto; white-space: nowrap; }
+}
 }

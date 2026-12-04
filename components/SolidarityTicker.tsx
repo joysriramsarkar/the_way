@@ -43,8 +43,8 @@ export default function SolidarityTicker() {
   const activeItems = TICKER_DATA[lang] || TICKER_DATA['en'] || TICKER_DATA['bn'];
 
   return (
-    <div className="theway-ticker-bar">
-      <div className="container">
+    <div className="theway-ticker-bar w-full">
+      <div className="container mx-auto">
         <div className="ticker-inner">
           <div className="ticker-badge">
             <span className="ticker-badge-pulse" />
@@ -63,34 +63,17 @@ export default function SolidarityTicker() {
           </div>
 
           <div className="ticker-actions">
-            <div style={{ position: 'relative' }}>
+            <div className="relative">
               <button
                 type="button"
-                className="lang-selector-btn"
+                className="lang-selector-btn cursor-pointer inline-flex items-center gap-1"
                 onClick={() => setLangMenuOpen(!langMenuOpen)}
                 title="ভাষা নির্বাচন"
-                style={{ cursor: 'pointer' }}
               >
                 🌐 <span>{SUPPORTED_LANGUAGES[lang] || 'বাংলা'}</span> ▾
               </button>
               {langMenuOpen && (
-                <div
-                  style={{
-                    position: 'absolute',
-                    top: '100%',
-                    right: 0,
-                    marginTop: '6px',
-                    background: 'var(--bg-card)',
-                    border: '1px solid var(--border-color)',
-                    borderRadius: '8px',
-                    padding: '6px 0',
-                    zIndex: 2000,
-                    boxShadow: 'var(--shadow-lg)',
-                    minWidth: '130px',
-                    display: 'flex',
-                    flexDirection: 'column'
-                  }}
-                >
+                <div className="absolute top-full right-0 mt-1.5 bg-bg-card border border-border rounded-lg py-1.5 z-50 shadow-xl min-w-[130px] flex flex-col animate-fade-in">
                   {Object.entries(SUPPORTED_LANGUAGES).map(([code, name]) => (
                     <button
                       key={code}
@@ -99,16 +82,11 @@ export default function SolidarityTicker() {
                         setLang(code as any);
                         setLangMenuOpen(false);
                       }}
-                      style={{
-                        padding: '6px 14px',
-                        background: lang === code ? 'rgba(194, 24, 43, 0.12)' : 'transparent',
-                        color: lang === code ? '#c2182b' : 'var(--text-primary)',
-                        border: 'none',
-                        textAlign: 'left',
-                        cursor: 'pointer',
-                        fontSize: '12.5px',
-                        fontWeight: lang === code ? 700 : 500
-                      }}
+                      className={`px-3.5 py-1.5 text-left text-xs transition-colors cursor-pointer ${
+                        lang === code
+                          ? 'bg-crimson-primary/10 text-crimson-primary font-bold'
+                          : 'text-text-primary hover:bg-black/5 dark:hover:bg-white/5 font-medium'
+                      }`}
                     >
                       {name}
                     </button>
@@ -119,18 +97,9 @@ export default function SolidarityTicker() {
 
             <button
               type="button"
-              className="theme-toggle-btn"
+              className="theme-toggle-btn bg-white/10 hover:bg-white/15 border border-white/20 text-[#f3f4f6] rounded px-2 py-1 cursor-pointer text-xs transition-colors"
               onClick={toggleTheme}
               title="Light/Dark Mode Toggle"
-              style={{
-                background: 'rgba(255, 255, 255, 0.08)',
-                border: '1px solid rgba(255, 255, 255, 0.15)',
-                color: '#f3f4f6',
-                borderRadius: '4px',
-                padding: '4px 8px',
-                cursor: 'pointer',
-                fontSize: '12px'
-              }}
             >
               {theme === 'dark' ? '☀️' : '🌙'}
             </button>

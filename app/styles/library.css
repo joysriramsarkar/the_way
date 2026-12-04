@@ -1,29 +1,59 @@
+/* ── library.css (Migrated to Tailwind Layer Components) ── */
+
+@keyframes lp-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes lp-spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes lp-stamp {
+  0% {
+    transform: scale(1.6) rotate(-8deg);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(0.92) rotate(2deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes lp-toast-up {
+  from {
+    transform: translate(-50%, 24px);
+    opacity: 0;
+  }
+  to {
+    transform: translate(-50%, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes lp-reader-in {
+  from {
+    transform: translateY(36px) scale(0.97);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@layer components {
 /* ==========================================================================
    THE WAY — লাল পাঠাগার (Laal Pathagar)
    Constructivist / Revolutionary Print Design System
    ========================================================================== */
-
-/* Fonts loaded via <link> in app/layout.tsx */
-
-:root {
-  --lp-paper: #f1eada;
-  --lp-card: #faf5e7;
-  --lp-ink: #201812;
-  --lp-ink2: #5d5140;
-  --lp-red: #c8102e;
-  --lp-red-deep: #8f0c20;
-  --lp-gold: #b9862a;
-  --lp-steel: #274b8f;
-  --lp-olive: #4c6b3c;
-  --lp-plum: #7c4063;
-  --lp-teal: #0f6b5c;
-  --lp-night: #1a140c;
-  --lp-nightline: #35291a;
-
-  --lp-font-display: "Anek Bangla", "Noto Serif Bengali", system-ui, sans-serif;
-  --lp-font-body: "Noto Serif Bengali", Georgia, serif;
-  --lp-font-osw: "Oswald", "Anek Bangla", Impact, sans-serif;
-}
 
 /* Base Page Styling for Library */
 .lp-page {
@@ -77,11 +107,7 @@
 }
 
 /* ---------- Motion & Keyframes ---------- */
-@keyframes lp-marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
+
 
 .lp-ticker-track {
   display: flex;
@@ -93,60 +119,25 @@
   animation-play-state: paused;
 }
 
-@keyframes lp-spin-slow {
-  to {
-    transform: rotate(360deg);
-  }
-}
+
 
 .lp-spin-slow {
   animation: lp-spin-slow 42s linear infinite;
 }
 
-@keyframes lp-stamp {
-  0% {
-    transform: scale(1.6) rotate(-8deg);
-    opacity: 0;
-  }
-  60% {
-    transform: scale(0.92) rotate(2deg);
-    opacity: 1;
-  }
-  100% {
-    transform: scale(1) rotate(0deg);
-    opacity: 1;
-  }
-}
+
 
 .lp-stamp-in {
   animation: lp-stamp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-@keyframes lp-toast-up {
-  from {
-    transform: translate(-50%, 24px);
-    opacity: 0;
-  }
-  to {
-    transform: translate(-50%, 0);
-    opacity: 1;
-  }
-}
+
 
 .lp-toast-in {
   animation: lp-toast-up 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-@keyframes lp-reader-in {
-  from {
-    transform: translateY(36px) scale(0.97);
-    opacity: 0;
-  }
-  to {
-    transform: translateY(0) scale(1);
-    opacity: 1;
-  }
-}
+
 
 .lp-reader-in {
   animation: lp-reader-in 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -1590,4 +1581,5 @@
   font-family: var(--lp-font-display);
   font-weight: 700;
   font-size: 0.92rem;
+}
 }

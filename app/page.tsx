@@ -64,7 +64,7 @@ export default function HomePage() {
   return (
     <>
       {/* Global Statistics Bar */}
-      <div className="global-stats-bar">
+      <div className="global-stats-bar w-full">
         <div className="global-stats-inner">
           <div className="stat-item">
             <span className="stat-icon">🌍</span>
@@ -99,7 +99,7 @@ export default function HomePage() {
       </div>
 
       {/* Main Content Container */}
-      <div className="container" style={{ paddingBottom: '3rem' }}>
+      <div className="container mx-auto" style={{ paddingBottom: '3rem' }}>
         {/* Hero Editorial Section */}
         <section className="hero-editorial-section">
           <div className="hero-editorial-grid">
