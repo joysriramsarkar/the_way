@@ -1,10 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server';
 
-const OPENROUTER_URL = 'https://openrouter.ai/api/v1/chat/completions';
-const MODEL = 'qwen/qwen3.8-27b';
+const GEMINI_URL =
+  'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions';
+const DEFAULT_MODEL = 'gemini-2.5-flash';
 
 const RATE_LIMIT_WINDOW_MS = 60_000;
-const RATE_LIMIT_MAX = 20;
+const configuredRateLimit = Number(process.env.AI_RATE_LIMIT_PER_MINUTE);
+const RATE_LIMIT_MAX =
+  Number.isFinite(configuredRateLimit) && configuredRateLimit > 0 ? configuredRateLimit : 10;
 const MAX_BODY_BYTES = 100_000;
 const MAX_MESSAGES = 50;
 const MAX_OUTPUT_TOKENS = 2_048;
@@ -42,8 +45,8 @@ function isAllowedOrigin(request: NextRequest): boolean {
 
   const allowed = [
     request.nextUrl.origin,
-    process.env.OPENROUTER_SITE_URL,
     process.env.NEXT_PUBLIC_SITE_URL,
+    process.env.SITE_URL,
   ].filter((value): value is string => Boolean(value));
 
   try {
@@ -62,16 +65,9 @@ function isAllowedOrigin(request: NextRequest): boolean {
 
 const forwardedFields = [
   'stream',
-  'frequency_penalty',
   'max_tokens',
-  'presence_penalty',
-  'reasoning',
-  'reasoning_effort',
-  'repetition_penalty',
   'stop',
   'temperature',
-  'tool_choice',
-  'tools',
   'top_p',
 ] as const;
 
@@ -86,10 +82,13 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const apiKey = process.env.OPENROUTER_API_KEY;
+  const apiKey =
+    process.env.GEMINI_API_KEY ||
+    process.env.GOOGLE_AI_API_KEY ||
+    process.env.GOOGLE_GENERATIVE_AI_API_KEY;
   if (!apiKey) {
     return NextResponse.json(
-      { error: 'OPENROUTER_API_KEY is not configured on the server.' },
+      { error: 'GEMINI_API_KEY is not configured on the server.' },
       { status: 503 },
     );
   }
@@ -117,7 +116,7 @@ export async function POST(request: NextRequest) {
   }
 
   const payload: Record<string, unknown> = {
-    model: MODEL,
+    model: process.env.GEMINI_MODEL || DEFAULT_MODEL,
     messages: input.messages,
   };
   for (const field of forwardedFields) {
@@ -129,18 +128,16 @@ export async function POST(request: NextRequest) {
 
   let upstream: Response;
   try {
-    upstream = await fetch(OPENROUTER_URL, {
+    upstream = await fetch(GEMINI_URL, {
       method: 'POST',
       headers: {
         Authorization: `Bearer ${apiKey}`,
         'Content-Type': 'application/json',
-        'HTTP-Referer': process.env.OPENROUTER_SITE_URL || 'http://localhost:3000',
-        'X-Title': process.env.OPENROUTER_APP_NAME || 'The Way',
       },
       body: JSON.stringify(payload),
     });
   } catch {
-    return NextResponse.json({ error: 'Unable to reach OpenRouter.' }, { status: 502 });
+    return NextResponse.json({ error: 'Unable to reach the Gemini API.' }, { status: 502 });
   }
 
   return new Response(upstream.body, {
